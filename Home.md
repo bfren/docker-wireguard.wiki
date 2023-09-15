@@ -9,7 +9,20 @@ You also need to map and open up some ports so you can access WireGuard from out
 ### .env
 
 ```
+# timezone to share between the containers
+TIMEZONE=Europe/London
+
+# the IP range you want the DNS containers to run in
 IP_RANGE=10.5.0
+
+# the external IP Address / domain peers will use to connect to WireGuard
+WIREGUARD_EXTERNAL_ADDRESS=
+
+# space-separate list of WireGuard peers
+WIREGUARD_PEERS=
+
+# password to secure the Pi-Hole administration site
+PIHOLE_ADMIN_PASSWORD=
 ```
 
 ### docker-compose.yml
@@ -23,7 +36,7 @@ services:
     container_name: unbound
     restart: unless-stopped
     environment:
-      - TZ=Europe/London
+      - TZ=${TIMEZONE}
     networks:
       dns:
         ipv4_address: ${IP_RANGE}.2
@@ -38,8 +51,8 @@ services:
       - "0.0.0.0:53:53/tcp"
       - "0.0.0.0:53:53/udp"
     environment:
-      - TZ=Europe/London
-      - WEBPASSWORD=
+      - TZ=${TIMEZONE}
+      - WEBPASSWORD=${PIHOLE_ADMIN_PASSWORD}
     volumes:
       - ./v/pihole:/etc/pihole
       - ./v/dnsmasq:/etc/dnsmasq.d
@@ -59,9 +72,9 @@ services:
     ports:
       - "0.0.0.0:51820:51820/udp"
     environment:
-      - TZ=Europe/London
-      - WIREGUARD_EXTERNAL_ADDRESS=
-      - WIREGUARD_PEERS=
+      - TZ=${TIMEZONE}
+      - WIREGUARD_EXTERNAL_ADDRESS=${WIREGUARD_EXTERNAL_ADDRESS}
+      - WIREGUARD_PEERS=${WIREGUARD_PEERS}
       - WIREGUARD_DNS=${IP_RANGE}.3
     volumes:
       - ./v/wireguard:/config
