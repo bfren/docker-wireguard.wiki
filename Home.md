@@ -21,6 +21,9 @@ WIREGUARD_EXTERNAL_ADDRESS=
 # space-separate list of WireGuard peers
 WIREGUARD_PEERS=
 
+# the name of the Pi-Hole host (otherwise you get a hash)
+PIHOLE_HOST=pihole
+
 # password to secure the Pi-Hole administration site
 PIHOLE_ADMIN_PASSWORD=
 ```
@@ -52,6 +55,7 @@ services:
       - "0.0.0.0:53:53/udp"
     environment:
       - TZ=${TIMEZONE}
+      - VIRTUAL_HOST=${PIHOLE_HOST}
       - WEBPASSWORD=${PIHOLE_ADMIN_PASSWORD}
     volumes:
       - ./v/pihole:/etc/pihole
