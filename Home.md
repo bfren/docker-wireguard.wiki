@@ -4,6 +4,8 @@ So here we have it: a Docker Compose file that will fire up Unbound as the DNS r
 
 To make full use of it you need a proxy server (e.g. [mine](https://github.com/bfren/docker-nginx-proxy)) so you can access the Pi-Hole admin interface over HTTPS.
 
+You also need to map and open up some ports so you can access WireGuard from outside your network.  The setup below uses default values but you could very easily change them to be more obscure.
+
 ### .env
 
 ```
