@@ -8,7 +8,7 @@ You also need to map and open up some ports so you can access WireGuard from out
 
 ### .env
 
-```
+```bash
 # timezone to share between the containers
 TIMEZONE=Europe/London
 
